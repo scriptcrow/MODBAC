@@ -1,2 +1,171 @@
 # MODBAC
 Visualisierung für Modbus RTU/TCP und Bacnet IP
+
+# 🌡️ MODBAC – Service Tool
+
+**Echtzeit-Visualisierung, Datenlogging & Trend-Analyse für Modbus (RTU/TCP) und BACnet (IP/UDP & MBS HTTPS Gateway).**
+
+> **Version:** 2026.11  
+
+---
+
+## 📋 Inhaltsverzeichnis
+
+1. [Überblick & Features](#-überblick--features)
+2. [Unterstützte Betriebsmodi](#-unterstützte-betriebsmodi)
+3. [Systemvoraussetzungen & Installation](#-systemvoraussetzungen--installation)
+4. [Konfigurationsdateien (CSV)](#-konfigurationsdateien-csv)
+   - [Modbus Konfiguration (`config.csv`)](#1-modbus-konfiguration-configcsv)
+   - [BACnet Konfiguration (`config.csv`)](#2-bacnet-konfiguration-configcsv)
+5. [Bedienung & Benutzeroberfläche](#-bedienung--benutzeroberfläche)
+6. [Logging & Trend-Export](#-logging--trend-export)
+7. [Build / Kompilierung (EXE)](#-build--kompilierung-exe)
+8. [Lizenz & Nutzungshinweise](#-lizenz--nutzungshinweise)
+
+---
+
+## 🚀 Überblick & Features
+
+**MODBAC** ist ein spezialisiertes Diagnose- und Visualisierungswerkzeug auf Basis von **Python** und **PyQt6**. Es ermöglicht Servicetechnikern das Auslesen, Überwachen, Beschreiben und Protokollieren von Anlagendaten über gängige Gebäudeautomations-Protokolle hinweg.
+
+* **Multi-Protokoll-Support:** Nahtlose Unterstützung für **Modbus TCP**, **Modbus RTU** (seriell), **BACnet/IP (UDP)** sowie **MBS Universal Gateways (HTTPS-API)**.
+* **Multi-Unit-Fähigkeit:** Gleichzeitige Überwachung mehrerer Geräte/Slaves in übersichtlichen, separaten Tabs sowie einer zentralen Gesamtübersicht (*Overview*).
+* **Interaktive Live-Charts:**
+  * Automatisch skalierende analoge Liniendiagramme (2-spaltig angeordnet).
+  * Digitale Stufendiagramme (`0`/`1`) und kompakte LED-Statusanzeigen (inkl. automatischer Alarm-Erkennung bei Schlüsselwörtern wie *Alarm*, *Fehler* oder *Failure*).
+  * **Hover-Tooltips** mit exaktem Zeitstempel und Messwert.
+  * **Zoom-Fenster** per Doppelklick auf jedes beliebige Diagramm (inklusive Live-Aktualisierung).
+* **Schreibzugriff (`rw`):** Direktes Setzen von Sollwerten und Schaltbefehlen aus der *Overview*-Tabelle heraus (bei BACnet sicher über **Priority 16**).
+* **Automatisches Datenlogging:** Kontinuierliche Aufzeichnung aller Messwerte in Zeitstempel-basierte Trend-CSVs sowie vollständige Terminal-Logs.
+
+---
+
+## 🔌 Unterstützte Betriebsmodi
+
+Beim Programmstart steht eine Auswahl aus vier Betriebsmodi zur Verfügung:
+
+| Modus | Protokoll / Schnittstelle | Beschreibung |
+| :--- | :--- | :--- |
+| **Modbus Live** | Modbus TCP & Modbus RTU | Echtzeit-Polling über Netzwerk (IP) oder serielle Schnittstelle (COM-Port). |
+| **BACnet Live – UDP** | BACnet/IP (`BAC0` / `bacpypes3`) | Direkter Unicast-Zugriff auf BACnet-Geräte über UDP (Standardport `47808`), umgeht Firewall-Probleme bei Who-Is/I-Am-Broadcasts. |
+| **BACnet Live – MBS** | MBS Gateway HTTPS-API | Abfrage von BACnet-Datenpunkten über die Web-API (`wwwugw.cgi`) eines MBS Gateways (kein UDP-Port nötig; unterstützt Session-ID oder Auto-Login). |
+| **Trend CSV** | Offline-Auswertung | Lädt bereits aufgezeichnete `trend_*.csv`-Dateien zur nachträglichen Analyse und Visualisierung. |
+
+---
+
+## 💻 Systemvoraussetzungen & Installation
+
+### Voraussetzungen
+
+* **Python:** Version **3.13** (getestet mit `3.13.09`).
+
+### Abhängigkeiten installieren
+
+```bash
+pip install BAC0 bacpypes3 matplotlib numpy pandas plotly pymodbus pyparsing PyQt6 pyserial requests urllib3
+```
+
+### Programm starten
+
+```bash
+python modbac.py
+```
+
+---
+
+## 📄 Konfigurationsdateien (CSV)
+
+Die Datenpunkte werden über **Semikolon-getrennte (`;`) CSV-Dateien** definiert (unterstützte Encodings: `UTF-8`, `CP1252`, `Latin-1`, `ISO-8859-1`).
+
+### 1. Modbus Konfiguration (`config.csv`)
+
+Beispielstruktur für Modbus TCP und RTU:
+
+```csv
+unitname;ip;com;slaveID;address;register;typ;description;min;max;unit;factor;bms-access;float_endian
+Anlage_1;192.168.1.10;;1;100;holding;int16;Zulufttemperatur;0;50;°C;0.1;r;big
+Anlage_1;192.168.1.10;;1;102;holding;float;Sollwert Temperatur;15;30;°C;1;rw;big
+Anlage_2;;COM3;2;10;coil;digital;Sammelstörung;0;1;;1;r;
+```
+
+| Spalte | Beschreibung |
+| :--- | :--- |
+| `unitname` | Anzeigename des Geräts (bildet einen eigenen Tab). |
+| `ip` / `com` | Entweder IP-Adresse für **Modbus TCP** oder COM-Port (z. B. `COM3`) für **Modbus RTU**. |
+| `slaveID` | Modbus Unit-/Slave-ID (Standard: `1`). |
+| `address` | Register- bzw. Coil-Adresse (0-basiert). |
+| `register` | Registertyp: `holding` (FC03/06/16), `input` (FC04), `coil` (FC01/05), `discrete` / `status` (FC02). |
+| `typ` | Datentyp: `uint16`, `int16`, `float` / `float32`, `digital` / `bit`. |
+| `description` | Klartext-Bezeichnung des Datenpunkts. |
+| `min` / `max` | Skalierungsgrenzen für Y-Achse und Eingabefelder. |
+| `unit` | Physikalische Einheit (z. B. `°C`, `%`, `bar`). |
+| `factor` | Multiplikator beim Lesen (z. B. `0.1` wandelt Rohwert `235` in `23.5` um) und Divisor beim Schreiben. |
+| `bms-access` | `r` = Nur Lesen, `rw` = Lesen & Schreiben (aktiviert Eingabefeld im Overview-Tab). |
+| `float_endian` | Optional für 32-Bit Floats: `big` (AB CD, Standard) oder `little` (Word-Swap CD AB). |
+
+---
+
+### 2. BACnet Konfiguration (`config.csv`)
+
+Beispielstruktur für BACnet/IP (UDP) und MBS Gateway:
+
+```csv
+unitname;ip;port;device Instance;address;register;typ;description;min;max;unit;factor;bms-access;local_ip
+Kaltwassersatz_1;192.168.1.50;47808;1001;1040;;AI;Vorlauftemperatur;0;40;°C;1;r;
+Kaltwassersatz_1;192.168.1.50;47808;1001;2001;;AV;Sollwert Vorlauf;5;20;°C;1;rw;
+Kaltwassersatz_1;192.168.1.50;47808;1001;3005;;BI;Alarm Verdichter;0;1;;1;r;
+```
+
+| Spalte | Beschreibung |
+| :--- | :--- |
+| `unitname` | Anzeigename des BACnet-Geräts. |
+| `ip` | Ziel-IP-Adresse des BACnet-Controllers bzw. MBS Gateways. |
+| `port` | BACnet UDP-Port (Standard: `47808` / `0xBAC0`). |
+| `device Instance` | Eindeutige BACnet Device Instance ID des Geräts. |
+| `address` | Objekt-Instanznummer (Object Identifier) des Datenpunkts. |
+| `typ` | BACnet-Objekttyp: `AI`, `AO`, `AV` (Analog) oder `BI`, `BO`, `BV` (Binär). |
+| `factor` | Skalierungsfaktor (`Anzeigewert = Rohwert × factor`). |
+| `bms-access` | `r` = Nur Lesen, `rw` = Schreiben erlaubt (nur für `AO`, `AV`, `BO`, `BV` mit Priority `16`). |
+| `local_ip` | *(Optional)* Erzwingt eine bestimmte lokale Netzwerkschnittstelle für `BAC0`. |
+
+---
+
+## 🖥️ Bedienung & Benutzeroberfläche
+
+1. **Modus & Dateien wählen:** Über den Assistenten den gewünschten Betriebsmodus, die Konfigurationsdatei (`*.csv`), das Abfrage-Intervall (`1–60 s`) sowie das Anzeige-Zeitfenster (`15 Min` bis `Unbegrenzt`) festlegen.
+2. **Geräte-Tabs:**
+   * **Oben:** Kompakte LED-Übersicht aller digitalen Signale (Grün = `1`/Aktiv, Gelb = `0`/Inaktiv, Rot = Aktiver Alarm).
+   * **Unten:** 3-spaltige Ansicht mit digitalen Stufendiagrammen (links) und analogen Trendverläufen (Mitte & Rechts). Trennlinien sind per Maus verschiebbar.
+   * **Doppelklick auf einen Chart:** Öffnet ein separates, skalierbares **Zoom-Fenster** mit Live-Aktualisierung.
+3. **Overview-Tab (`📊 Overview`):** Tabellarische Live-Ansicht aller Datenpunkte über sämtliche Geräte hinweg inklusive direkter Sollwert-Eingabe (`✏️`) für `rw`-Datenpunkte.
+4. **Reset / Neu laden:** Trennt alle aktiven Verbindungen sauber und kehrt ohne Neustart der Anwendung zur Modus-Auswahl zurück.
+
+---
+
+## 📝 Logging & Trend-Export
+
+* **Messwert-Trends:** Im Live-Modus wird automatisch im Verzeichnis der Konfigurationsdatei eine Datei nach dem Schema `trend_<Units>_<YYYYMMDD_HHMMSS>.csv` angelegt. Diese kann jederzeit im Modus **Trend CSV** wieder geladen werden.
+* **System- & Fehler-Logs:** Sämtliche Konsolenausgaben, Verbindungsstatus und eventuelle Absturzberichte (`faulthandler`) werden automatisch mit Zeitstempel im Unterordner `Log/LOG_<YYYY-MM-DD_HH-MM-SS>.txt` gespeichert. Logs, die älter als **28 Tage** sind, werden beim Programmstart automatisch bereinigt.
+
+---
+
+## 📦 Build / Kompilierung (EXE)
+
+Für die Auslieferung als eigenständige Windows-Anwendung können **PyInstaller** oder **Nuitka** verwendet werden:
+
+### Mit PyInstaller
+```bash
+pyinstaller.exe --clean --onedir --noupx --icon=Modbac.ico --collect-all BAC0 --collect-all bacpypes3 --add-data "Modbac.ico;." modbac.py
+```
+
+### Mit Nuitka
+```bash
+python -m nuitka --onefile --onefile-tempdir-spec="{PROGRAM_DIR}/cache" --enable-plugin=pyqt6 --include-data-files=Modbac.ico=Modbac.ico --windows-icon-from-ico=Icon.ico --include-package-data=BAC0 --include-package-data=bacpypes3 modbac.py
+```
+
+---
+
+## ⚠️ Lizenz & Nutzungshinweise
+
+* Dieses Werkzeug ist ausschließlich für den Service- und Diagnoseeinsatz bestimmt.
+* **Eine Weiterverwendung oder der kommerzielle Weiterverkauf als geschlossene Software ist ausgeschlossen.**
