@@ -1,6 +1,9 @@
 # MODBAC
 Visualisierung für Modbus RTU/TCP und Bacnet IP
 
+![MODBAC Hauptansicht](Modbac.ico)
+
+
 # 🌡️ MODBAC – Service Tool
 
 **Echtzeit-Visualisierung, Datenlogging & Trend-Analyse für Modbus (RTU/TCP) und BACnet (IP/UDP & MBS HTTPS Gateway).**
