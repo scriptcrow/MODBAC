@@ -171,4 +171,5 @@ python -m nuitka --onefile --onefile-tempdir-spec="{PROGRAM_DIR}/cache" --enable
 ## ⚠️ Lizenz & Nutzungshinweise
 
 * Dieses Werkzeug ist ausschließlich für den Service- und Diagnoseeinsatz bestimmt.
+* Eine offene kommerzielle Nutzung mit ISO27001 Zertifizierung ist erlaubt. 
 * **Eine Weiterverwendung oder der kommerzielle Weiterverkauf als geschlossene Software ist ausgeschlossen.**
