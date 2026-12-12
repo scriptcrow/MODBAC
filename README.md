@@ -8,7 +8,7 @@ Visualisierung für Modbus RTU/TCP und Bacnet IP
 
 **Echtzeit-Visualisierung, Datenlogging & Trend-Analyse für Modbus (RTU/TCP) und BACnet (IP/UDP & MBS HTTPS Gateway).**
 
-> **Version:** 2026.11  
+> **Version:** 2026.12  
 
 ---
 
