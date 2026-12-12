@@ -65,7 +65,7 @@ Beim Programmstart steht eine Auswahl aus vier Betriebsmodi zur Verfügung:
 ### Abhängigkeiten installieren
 
 ```bash
-pip install BAC0 bacpypes3 matplotlib numpy pandas plotly pymodbus pyparsing PyQt6 pyserial requests urllib3
+pip install BAC0 bacpypes3 matplotlib numpy pandas plotly pymodbus pyparsing PyQt6 pyserial requests urllib3 ifaddr
 ```
 
 ### Programm starten
