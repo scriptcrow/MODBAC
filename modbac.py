@@ -148,7 +148,7 @@ ascii_art = r"""
 print(f"\033[1;31;40m  {ascii_art}")
 
 print(f"\033[1;33;40m {Version}")
-#print("\033[1;32;40m[INFO] \033[1;34;40m  [https://github.com/scriptcrow/MODBAC] ")
+print("\033[1;32;40m[INFO] \033[1;34;40m  [https://github.com/scriptcrow/MODBAC] ")
 print("""\033[1;32;40m[INFO] \033[1;34;40m OpenSource  GENERAL PUBLIC LICENSE Version 3""")
 
 
