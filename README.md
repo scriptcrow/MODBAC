@@ -142,6 +142,10 @@ Kaltwassersatz_1;192.168.1.50;47808;1001;3005;;BI;Alarm Verdichter;0;1;;1;r;
    * **Doppelklick auf einen Chart:** Öffnet ein separates, skalierbares **Zoom-Fenster** mit Live-Aktualisierung.
 3. **Overview-Tab (`📊 Overview`):** Tabellarische Live-Ansicht aller Datenpunkte über sämtliche Geräte hinweg inklusive direkter Sollwert-Eingabe (`✏️`) für `rw`-Datenpunkte.
 4. **Reset / Neu laden:** Trennt alle aktiven Verbindungen sauber und kehrt ohne Neustart der Anwendung zur Modus-Auswahl zurück.
+![MODBAC Benutzeroberfläche1](IMG_20261213_155324.jpg)
+![MODBAC Benutzeroberfläche2](IMG_20261213_154539.jpg)
+![MODBAC Benutzeroberfläche3](IMG_20261213_154445.jpg)
+
 
 ---
 
