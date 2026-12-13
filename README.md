@@ -163,7 +163,7 @@ pyinstaller --clean --onedir --console --icon=Modbac.ico --collect-all BAC0 --co
 
 ### Mit Nuitka
 ```bash
-python -m nuitka --onefile --onefile-tempdir-spec="{PROGRAM_DIR}/cache" --enable-plugin=pyqt6 --include-data-files=Modbac.ico=Modbac.ico --windows-icon-from-ico=Icon.ico --include-package=BAC0 --include-package-data=BAC0 --include-package=bacpypes3 --include-package-data=bacpypes3 --include-package=ifaddr --windows-console-mode=force modbac.py
+python -m nuitka --standalone --enable-plugin=pyqt6 --include-data-files=Modbac.ico=Modbac.ico --windows-icon-from-ico=Icon.ico --windows-company-name="Scriptcrow" --windows-product-name="Modbac" --windows-file-version=2.6.1.2 --windows-product-version=2.6.1.2 --windows-file-description="Modbus/BACnet Monitoring Tool" --include-package=BAC0 --include-package-data=BAC0 --include-package=bacpypes3 --include-package-data=bacpypes3 --include-package=ifaddr --windows-console-mode=force --output-filename=Modbac.exe --output-dir=dist modbac.py
 ```
 
 ---
