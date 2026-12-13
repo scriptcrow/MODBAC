@@ -1,17 +1,5 @@
 Version = "Monitoring Tool MODBUS RTU/TCP & BACNET IP Version 2026.12"
 
-#Get-ChildItem C:\modbac2026.08 -Recurse | Unblock-File
-
-
-#pyinstaller --clean --onedir --console --icon=Modbac.ico --collect-all BAC0 --collect-all bacpypes3 --collect-all ifaddr --add-data "Modbac.ico;."  modbac.py
-
-#pip install nuitka --break-system-packages
-#pip install numpy pandas bacpypes bac0 pymodbus pyserial seaborn plotly fastapi uvicorn python-dotenv influxdb-client matplotlib PyQt6 pillow pyinstaller requests ifaddr nuitka
-
-#python -m nuitka --onefile --onefile-tempdir-spec="{PROGRAM_DIR}/cache" --enable-plugin=pyqt6 --include-data-files=Modbac.ico=Modbac.ico --windows-icon-from-ico=Icon.ico --include-package=BAC0 --include-package-data=BAC0 --include-package=bacpypes3 --include-package-data=bacpypes3 --include-package=ifaddr --windows-console-mode=force modbac.py
-
-
-#python -m nuitka --standalone --enable-plugin=pyqt6 --include-data-files=Modbac.ico=Modbac.ico --windows-icon-from-ico=Icon.ico --windows-company-name="Scriptcrow" --windows-product-name="Modbac" --windows-file-version=2.6.1.2 --windows-product-version=2.6.1.2 --windows-file-description="Modbus/BACnet Monitoring Tool" --include-package=BAC0 --include-package-data=BAC0 --include-package=bacpypes3 --include-package-data=bacpypes3 --include-package=ifaddr --windows-console-mode=force --output-filename=Modbac.exe --output-dir=dist modbac.py
 
 # ── LOG-Datei: gesamte Terminal-Ausgabe zusätzlich mit Zeitstempel mitschreiben ──
 import sys
