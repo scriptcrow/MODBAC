@@ -158,12 +158,12 @@ Für die Auslieferung als eigenständige Windows-Anwendung können **PyInstaller
 
 ### Mit PyInstaller
 ```bash
-pyinstaller.exe --clean --onedir --noupx --icon=Modbac.ico --collect-all BAC0 --collect-all bacpypes3 --add-data "Modbac.ico;." modbac.py
+pyinstaller --clean --onedir --console --icon=Modbac.ico --collect-all BAC0 --collect-all bacpypes3 --collect-all ifaddr --add-data "Modbac.ico;."  modbac.py
 ```
 
 ### Mit Nuitka
 ```bash
-python -m nuitka --onefile --onefile-tempdir-spec="{PROGRAM_DIR}/cache" --enable-plugin=pyqt6 --include-data-files=Modbac.ico=Modbac.ico --windows-icon-from-ico=Icon.ico --include-package-data=BAC0 --include-package-data=bacpypes3 modbac.py
+python -m nuitka --onefile --onefile-tempdir-spec="{PROGRAM_DIR}/cache" --enable-plugin=pyqt6 --include-data-files=Modbac.ico=Modbac.ico --windows-icon-from-ico=Icon.ico --include-package=BAC0 --include-package-data=BAC0 --include-package=bacpypes3 --include-package-data=bacpypes3 --include-package=ifaddr --windows-console-mode=force modbac.py
 ```
 
 ---
